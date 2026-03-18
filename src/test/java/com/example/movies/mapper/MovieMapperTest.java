@@ -4,6 +4,7 @@ import com.example.movies.dto.CreateMovieDTO;
 import com.example.movies.entity.Movie;
 import org.junit.jupiter.api.Test;
 import com.example.movies.dto.MovieDTO;
+import com.example.movies.dto.UpdateMovieDTO;
 
 
 import java.time.LocalDate;
@@ -49,5 +50,25 @@ class MovieMapperTest {
         assertEquals(LocalDate.of(2020, 1, 1), dto.getReleaseDate());
         assertEquals("Test Director", dto.getDirector());
         assertEquals(120, dto.getDurationMinutes());
+    }
+    @Test
+    void updateEntity_shouldUpdateMovieFromDTO() {
+        Movie movie = new Movie();
+        movie.setTitle("Old Title");
+
+        UpdateMovieDTO dto = new UpdateMovieDTO();
+        dto.setTitle("New Title");
+        dto.setDescription("New Description");
+        dto.setReleaseDate(LocalDate.of(2021, 6, 1));
+        dto.setDirector("New Director");
+        dto.setDurationMinutes(90);
+
+        mapper.updateEntity(dto, movie);
+
+        assertEquals("New Title", movie.getTitle());
+        assertEquals("New Description", movie.getDescription());
+        assertEquals(LocalDate.of(2021, 6, 1), movie.getReleaseDate());
+        assertEquals("New Director", movie.getDirector());
+        assertEquals(90, movie.getDurationMinutes());
     }
 }
