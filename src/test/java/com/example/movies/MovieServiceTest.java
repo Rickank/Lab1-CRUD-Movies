@@ -9,6 +9,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import com.example.movies.dto.CreateMovieDTO;
+
 
 import java.util.List;
 
@@ -39,5 +41,20 @@ class MovieServiceTest {
 
         assertEquals(1, result.size());
         verify(movieRepository).findAll();
+    }
+    @Test
+    void createMovie_shouldSaveAndReturnMovieDTO() {
+        CreateMovieDTO createDTO = new CreateMovieDTO();
+        Movie movie = new Movie();
+        MovieDTO movieDTO = new MovieDTO();
+
+        when(movieMapper.toEntity(createDTO)).thenReturn(movie);
+        when(movieRepository.save(movie)).thenReturn(movie);
+        when(movieMapper.toDTO(movie)).thenReturn(movieDTO);
+
+        MovieDTO result = movieService.createMovie(createDTO);
+
+        assertNotNull(result);
+        verify(movieRepository).save(movie);
     }
 }
