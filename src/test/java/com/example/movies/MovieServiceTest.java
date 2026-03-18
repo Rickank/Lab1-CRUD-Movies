@@ -1,0 +1,43 @@
+package com.example.movies.service;
+
+import com.example.movies.dto.MovieDTO;
+import com.example.movies.entity.Movie;
+import com.example.movies.mapper.MovieMapper;
+import com.example.movies.repository.MovieRepository;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class MovieServiceTest {
+
+    @Mock
+    private MovieRepository movieRepository;
+
+    @Mock
+    private MovieMapper movieMapper;
+
+    @InjectMocks
+    private MovieService movieService;
+
+    @Test
+    void getAllMovies_shouldReturnListOfMovieDTOs() {
+        Movie movie = new Movie();
+        MovieDTO movieDTO = new MovieDTO();
+
+        when(movieRepository.findAll()).thenReturn(List.of(movie));
+        when(movieMapper.toDTO(movie)).thenReturn(movieDTO);
+
+        List<MovieDTO> result = movieService.getAllMovies();
+
+        assertEquals(1, result.size());
+        verify(movieRepository).findAll();
+    }
+}
