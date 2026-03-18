@@ -7,6 +7,7 @@ import com.example.movies.entity.Movie;
 import com.example.movies.mapper.MovieMapper;
 import com.example.movies.repository.MovieRepository;
 import org.springframework.stereotype.Service;
+import com.example.movies.ResourceNotFoundException;
 
 import java.util.List;
 
@@ -30,7 +31,7 @@ public class MovieService {
 
     public MovieDTO getMovieById(Long id) {
         Movie movie = movieRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Movie not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Movie with id " + id + " not found"));
         return movieMapper.toDTO(movie);
     }
 
@@ -41,7 +42,7 @@ public class MovieService {
 
     public MovieDTO updateMovie(Long id, UpdateMovieDTO dto) {
         Movie movie = movieRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Movie not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Movie with id " + id + " not found"));
         movieMapper.updateEntity(dto, movie);
         return movieMapper.toDTO(movieRepository.save(movie));
     }
