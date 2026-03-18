@@ -32,4 +32,11 @@ class MovieControllerTest {
                 .andExpect(view().name("movies/list"))
                 .andExpect(model().attributeExists("movies"));
     }
+    @Test
+    void showCreateForm_shouldReturnCreateView() throws Exception {
+        mockMvc.perform(get("/movies/new"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("movies/create"))
+                .andExpect(model().attributeExists("movie"));
+    }
 }
