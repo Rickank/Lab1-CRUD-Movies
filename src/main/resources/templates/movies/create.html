@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Movie</title>
+</head>
+<body>
+<h1>Add Movie</h1>
+<form th:action="@{/movies}" th:object="${movie}" method="post">
+    <div>
+        <label>Title</label>
+        <input type="text" th:field="*{title}"/>
+        <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+    </div>
+    <div>
+        <label>Description</label>
+        <input type="text" th:field="*{description}"/>
+        <span th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+    </div>
+    <div>
+        <label>Release Date</label>
+        <input type="date" th:field="*{releaseDate}"/>
+        <span th:if="${#fields.hasErrors('releaseDate')}" th:errors="*{releaseDate}"></span>
+    </div>
+    <div>
+        <label>Director</label>
+        <input type="text" th:field="*{director}"/>
+        <span th:if="${#fields.hasErrors('director')}" th:errors="*{director}"></span>
+    </div>
+    <div>
+        <label>Duration (minutes)</label>
+        <input type="number" th:field="*{durationMinutes}"/>
+        <span th:if="${#fields.hasErrors('durationMinutes')}" th:errors="*{durationMinutes}"></span>
+    </div>
+    <button type="submit">Save</button>
+    <a href="/movies">Cancel</a>
+</form>
+</body>
+</html>
