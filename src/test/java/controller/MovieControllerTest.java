@@ -39,4 +39,14 @@ class MovieControllerTest {
                 .andExpect(view().name("movies/create"))
                 .andExpect(model().attributeExists("movie"));
     }
+    @Test
+    void showEditForm_shouldReturnEditView() throws Exception {
+        MovieDTO movieDTO = new MovieDTO();
+        when(movieService.getMovieById(1L)).thenReturn(movieDTO);
+
+        mockMvc.perform(get("/movies/1/edit"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("movies/edit"))
+                .andExpect(model().attributeExists("movie"));
+    }
 }
