@@ -57,4 +57,9 @@ class MovieServiceTest {
         assertNotNull(result);
         verify(movieRepository).save(movie);
     }
+    @Test
+    void deleteMovie_shouldCallDeleteById() {
+        movieService.deleteMovie(1L);
+        verify(movieRepository).deleteById(1L);
+    }
 }
