@@ -1,4 +1,4 @@
-package com.example.movies;
+package com.example.movies.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
