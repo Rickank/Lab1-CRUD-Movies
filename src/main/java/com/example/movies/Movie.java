@@ -26,7 +26,7 @@ public class Movie {
     @Min(value = 1, message = "Duration must be at least 1 minute long")
     private int durationMinutes;
 
-    // Getters och Setters
+    // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
