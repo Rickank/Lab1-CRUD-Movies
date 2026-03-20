@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+
 // Handles HTTP requests for movie CRUD operations
 @Controller
 @RequestMapping("/movies")
