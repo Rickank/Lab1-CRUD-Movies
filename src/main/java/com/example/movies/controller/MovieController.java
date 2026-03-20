@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+// Handles HTTP requests for movie CRUD operations
 @Controller
 @RequestMapping("/movies")
 public class MovieController {
@@ -19,18 +20,21 @@ public class MovieController {
         this.movieService = movieService;
     }
 
+    // List all movies
     @GetMapping
     public String listMovies(Model model) {
         model.addAttribute("movies", movieService.getAllMovies());
         return "movies/list";
     }
 
+    // Show create form
     @GetMapping("/new")
     public String showCreateForm(Model model) {
         model.addAttribute("movie", new CreateMovieDTO());
         return "movies/create";
     }
 
+    // Create new movie
     @PostMapping
     public String createMovie(@Valid @ModelAttribute("movie") CreateMovieDTO dto,
                               BindingResult result) {
@@ -41,6 +45,7 @@ public class MovieController {
         return "redirect:/movies";
     }
 
+    // Show edit form
     @GetMapping("/{id}/edit")
     public String showEditForm(@PathVariable Long id, Model model) {
         model.addAttribute("movie", movieService.getMovieById(id));
@@ -48,6 +53,7 @@ public class MovieController {
         return "movies/edit";
     }
 
+    // Update movie
     @PostMapping("/{id}/edit")
     public String updateMovie(@PathVariable Long id,
                               @Valid @ModelAttribute("movie") UpdateMovieDTO dto,
@@ -59,6 +65,7 @@ public class MovieController {
         return "redirect:/movies";
     }
 
+    // Delete movie
     @PostMapping("/{id}/delete")
     public String deleteMovie(@PathVariable Long id) {
         movieService.deleteMovie(id);

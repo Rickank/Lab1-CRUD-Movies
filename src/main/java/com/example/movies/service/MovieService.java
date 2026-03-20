@@ -11,6 +11,7 @@ import com.example.movies.ResourceNotFoundException;
 
 import java.util.List;
 
+// Service layer handles business logic
 @Service
 public class MovieService {
 
@@ -22,6 +23,7 @@ public class MovieService {
         this.movieMapper = movieMapper;
     }
 
+    // Returns all movies as DTOs
     public List<MovieDTO> getAllMovies() {
         return movieRepository.findAll()
                 .stream()
@@ -29,6 +31,7 @@ public class MovieService {
                 .toList();
     }
 
+    // Throws ResourceNotFoundException if not found
     public MovieDTO getMovieById(Long id) {
         Movie movie = movieRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Movie with id " + id + " not found"));
@@ -40,6 +43,7 @@ public class MovieService {
         return movieMapper.toDTO(movieRepository.save(movie));
     }
 
+    // Throws ResourceNotFoundException if not found
     public MovieDTO updateMovie(Long id, UpdateMovieDTO dto) {
         Movie movie = movieRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Movie with id " + id + " not found"));

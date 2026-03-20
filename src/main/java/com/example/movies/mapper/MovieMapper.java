@@ -6,9 +6,11 @@ import com.example.movies.dto.UpdateMovieDTO;
 import com.example.movies.entity.Movie;
 import org.springframework.stereotype.Component;
 
+// Handles conversion between Movie entity and DTOs
 @Component
 public class MovieMapper {
 
+    // CreateMovieDTO to Movie entity
     public Movie toEntity(CreateMovieDTO dto) {
         Movie movie = new Movie();
         movie.setTitle(dto.getTitle());
@@ -19,6 +21,7 @@ public class MovieMapper {
         return movie;
     }
 
+    // Updates existing Movie entity from UpdateMovieDTO
     public void updateEntity(UpdateMovieDTO dto, Movie movie) {
         movie.setTitle(dto.getTitle());
         movie.setDescription(dto.getDescription());
@@ -27,6 +30,7 @@ public class MovieMapper {
         movie.setDurationMinutes(dto.getDurationMinutes());
     }
 
+    // Movie entity to MovieDTO
     public MovieDTO toDTO(Movie movie) {
         MovieDTO dto = new MovieDTO();
         dto.setId(movie.getId());
