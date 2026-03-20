@@ -11,6 +11,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import com.example.movies.dto.CreateMovieDTO;
 import java.util.Optional;
+import com.example.movies.dto.UpdateMovieDTO;
 
 
 import java.util.List;
@@ -75,5 +76,20 @@ class MovieServiceTest {
 
         assertNotNull(result);
         verify(movieRepository).findById(1L);
+    }
+    @Test
+    void updateMovie_shouldUpdateAndReturnMovieDTO() {
+        UpdateMovieDTO updateDTO = new UpdateMovieDTO();
+        Movie movie = new Movie();
+        MovieDTO movieDTO = new MovieDTO();
+
+        when(movieRepository.findById(1L)).thenReturn(Optional.of(movie));
+        when(movieRepository.save(movie)).thenReturn(movie);
+        when(movieMapper.toDTO(movie)).thenReturn(movieDTO);
+
+        MovieDTO result = movieService.updateMovie(1L, updateDTO);
+
+        assertNotNull(result);
+        verify(movieRepository).save(movie);
     }
 }
