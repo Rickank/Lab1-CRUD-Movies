@@ -10,6 +10,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import com.example.movies.dto.CreateMovieDTO;
+import java.util.Optional;
 
 
 import java.util.List;
@@ -61,5 +62,18 @@ class MovieServiceTest {
     void deleteMovie_shouldCallDeleteById() {
         movieService.deleteMovie(1L);
         verify(movieRepository).deleteById(1L);
+    }
+    @Test
+    void getMovieById_shouldReturnMovieDTO() {
+        Movie movie = new Movie();
+        MovieDTO movieDTO = new MovieDTO();
+
+        when(movieRepository.findById(1L)).thenReturn(Optional.of(movie));
+        when(movieMapper.toDTO(movie)).thenReturn(movieDTO);
+
+        MovieDTO result = movieService.getMovieById(1L);
+
+        assertNotNull(result);
+        verify(movieRepository).findById(1L);
     }
 }
